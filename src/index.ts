@@ -18,9 +18,12 @@ export const createPluginEntry = (options: CreatePluginEntryOptions = {}): Plugi
     id: 'openclaw-prd-manager',
     name: 'OpenClaw PRD Manager',
     description: 'MVP plugin surface for PRD workflow tooling over bounded runtime services.',
-    register: async (api) => {
+    register: (api) => {
       const pluginApi = toLegacyPluginApi(api);
-      const resolvedConfig = resolvePluginConfig(pluginApi.config, pluginApi.env ?? process.env);
+      // Extract plugin-specific config from the global config structure
+      const globalConfig = (api as any).config;
+      const pluginConfig = globalConfig?.plugins?.entries?.['openclaw-prd-manager']?.config;
+      const resolvedConfig = resolvePluginConfig(pluginConfig, pluginApi.env ?? process.env);
       if (!resolvedConfig.ok) {
         throw new Error(resolvedConfig.error.issues.join(' '));
       }
