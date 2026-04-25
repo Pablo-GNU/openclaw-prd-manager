@@ -172,7 +172,7 @@ test('plugin entry fails fast when required config is missing in plugin and env 
   });
   const api = createFakeApi({ config: {}, env: {} });
 
-  await assert.rejects(() => entry.register(api), /projectsFolder is required\./);
+  assert.throws(() => entry.register(api), /projectsFolder is required\./);
   assert.equal(runtimeFactoryCalls, 0);
   assert.equal(api.registrations.size, 0);
 });

@@ -21,8 +21,10 @@ export const createPluginEntry = (options: CreatePluginEntryOptions = {}): Plugi
     register: (api) => {
       const pluginApi = toLegacyPluginApi(api);
       // Extract plugin-specific config from the global config structure
+      // Support both: direct config (tests) and nested config (OpenClaw runtime)
       const globalConfig = (api as any).config;
-      const pluginConfig = globalConfig?.plugins?.entries?.['openclaw-prd-manager']?.config;
+      const pluginConfig = globalConfig?.plugins?.entries?.['openclaw-prd-manager']?.config 
+        ?? globalConfig;
       const resolvedConfig = resolvePluginConfig(pluginConfig, pluginApi.env ?? process.env);
       if (!resolvedConfig.ok) {
         throw new Error(resolvedConfig.error.issues.join(' '));

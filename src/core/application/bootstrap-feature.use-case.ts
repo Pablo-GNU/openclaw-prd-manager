@@ -15,6 +15,17 @@ export class BootstrapFeatureUseCase {
   }
 
   public async execute(input: BootstrapFeatureInput): Promise<Result<EnsureFeatureOutput, VaultError>> {
+    // Validate required fields
+    if (!input.projectSlug?.trim()) {
+      return { ok: false, error: { kind: 'validation_error', issues: ['projectSlug is required.'] } };
+    }
+    if (!input.slug?.trim()) {
+      return { ok: false, error: { kind: 'validation_error', issues: ['slug is required.'] } };
+    }
+    if (!input.title?.trim()) {
+      return { ok: false, error: { kind: 'validation_error', issues: ['title is required.'] } };
+    }
+
     const project = await this.vault.readProjectMeta(input.projectSlug);
     if (!project.ok) {
       return project;
