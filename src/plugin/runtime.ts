@@ -10,6 +10,7 @@ import { DeterministicProjectRouter } from '../core/application/project-router.s
 import { RefreshPrdArtifactsUseCase } from '../core/application/refresh-prd-artifacts.use-case.js';
 import { ResolveTargetUseCase } from '../core/application/resolve-target.use-case.js';
 import { UpsertStructuredPrdUseCase } from '../core/application/upsert-structured-prd.use-case.js';
+import type { RuntimeConfig } from '../core/domain/config.js';
 import { GuardedWorkflowEngine } from '../core/application/workflow-engine.service.js';
 import { err, ok, type DependencyError, type Result } from '../core/domain/result.js';
 import type { ResearchPort } from '../core/ports/research-port.js';
@@ -38,14 +39,17 @@ export interface RuntimeComposition {
 
 export interface RuntimeFactoryOptions {
   readonly config?: EnvConfigAdapterOptions;
+  readonly resolvedConfig?: RuntimeConfig;
   readonly researchPort?: ResearchPort;
 }
 
 export const createRuntime = (
   options: RuntimeFactoryOptions = {},
 ): Result<RuntimeComposition, DependencyError> => {
-  const configAdapter = new EnvConfigAdapter(options.config);
-  const loadedConfig = configAdapter.load();
+  const loadedConfig = options.resolvedConfig
+    ? ok(options.resolvedConfig)
+    : new EnvConfigAdapter(options.config).load();
+
   if (!loadedConfig.ok) {
     return err({
       kind: 'dependency_error',

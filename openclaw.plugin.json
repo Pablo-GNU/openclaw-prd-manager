@@ -1,0 +1,38 @@
+{
+  "id": "openclaw-prd-manager",
+  "name": "OpenClaw PRD Manager",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "vaultRoot": {
+        "type": "string",
+        "description": "Absolute path to the Obsidian vault root."
+      },
+      "workspaceRoot": {
+        "type": "string",
+        "description": "Absolute path to the repository workspace root."
+      },
+      "projectsFolder": {
+        "type": "string",
+        "description": "Vault subfolder where project workspaces are stored."
+      },
+      "defaultProject": {
+        "type": "string",
+        "description": "Default project slug fallback for ambiguous target resolution."
+      }
+    },
+    "required": ["vaultRoot", "workspaceRoot", "projectsFolder"],
+    "additionalProperties": false
+  },
+  "contracts": {
+    "tools": [
+      "prd_manager.bootstrap_project",
+      "prd_manager.bootstrap_feature",
+      "prd_manager.resolve_target",
+      "prd_manager.interrogate_feature",
+      "prd_manager.refresh_prd_artifacts",
+      "prd_manager.decide_workflow_transition"
+    ]
+  }
+}
